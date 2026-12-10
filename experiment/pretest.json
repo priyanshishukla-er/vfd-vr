@@ -1,0 +1,175 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "Which parameter is primarily varied by a VFD to control the speed of a 3-phase AC induction motor?",
+      "answers": {
+        "a": "Supply frequency and voltage proportionally (V/f)",
+        "b": "Only the rotor winding resistance",
+        "c": "Only the supply DC current",
+        "d": "Number of stator poles mechanically"
+      },
+      "explanations": {
+        "a": "Correct! A VFD varies output frequency to change synchronous speed while keeping the V/f ratio constant to maintain rated magnetic flux.",
+        "b": "Incorrect. Squirrel-cage induction motors do not allow external rotor resistance control.",
+        "c": "Incorrect. An induction motor operates on 3-phase AC, not pure DC.",
+        "d": "Incorrect. The number of poles is fixed by stator winding construction."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Before touching any power terminals inside a VFD control panel, what is the FIRST mandatory safety procedure?",
+      "answers": {
+        "a": "Press the RUN button to test motor direction",
+        "b": "Turn OFF the Main MCCB, apply LOTO, and verify 0 V on the DC Bus",
+        "c": "Disconnect the speed potentiometer",
+        "d": "Reset all drive parameters to factory defaults"
+      },
+      "explanations": {
+        "a": "Incorrect. Energizing or running the drive while wiring is hazardous.",
+        "b": "Correct! LOTO and verifying zero voltage (including DC bus capacitor discharge) prevents electrical shock and arc flash.",
+        "c": "Incorrect. Control wiring does not isolate the 415 V power supply.",
+        "d": "Incorrect. Parameter reset does not remove hazardous electrical energy."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "On a standard industrial VFD, which terminals are used for the 3-phase AC incoming power supply?",
+      "answers": {
+        "a": "U/T1, V/T2, W/T3",
+        "b": "DI1, DI2, COM",
+        "c": "R/L1, S/L2, T/L3",
+        "d": "+10V, AI1, GND"
+      },
+      "explanations": {
+        "a": "Incorrect. U/T1, V/T2, W/T3 are the inverter output terminals connected to the motor. Connecting mains here destroys the VFD.",
+        "b": "Incorrect. DI1, DI2, COM are low-voltage digital control input terminals.",
+        "c": "Correct! R/L1, S/L2, T/L3 are the 3-phase AC power input terminals feeding the rectifier bridge.",
+        "d": "Incorrect. +10V, AI1, GND are analog speed reference terminals."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the synchronous speed of a 4-pole 3-phase induction motor operating at 50 Hz?",
+      "answers": {
+        "a": "1000 RPM",
+        "b": "1500 RPM",
+        "c": "3000 RPM",
+        "d": "750 RPM"
+      },
+      "explanations": {
+        "a": "Incorrect. 1000 RPM corresponds to a 6-pole motor at 50 Hz.",
+        "b": "Correct! Using Ns = 120 \u00d7 f / P = (120 \u00d7 50) / 4 = 1500 RPM.",
+        "c": "Incorrect. 3000 RPM corresponds to a 2-pole motor at 50 Hz.",
+        "d": "Incorrect. 750 RPM corresponds to an 8-pole motor at 50 Hz."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the approximate nominal DC bus voltage of a VFD supplied by a 415 V 3-phase AC mains?",
+      "answers": {
+        "a": "24 V DC",
+        "b": "230 V DC",
+        "c": "560\u2013585 V DC",
+        "d": "1000 V DC"
+      },
+      "explanations": {
+        "a": "Incorrect. 24 V DC is the internal control logic supply, not the power DC bus.",
+        "b": "Incorrect. 230 V is single-phase AC line-to-neutral voltage.",
+        "c": "Correct! Full-wave 3-phase rectification yields Vdc \u2248 1.35 \u00d7 415 V \u2248 560 V (up to ~585 V at no-load peak).",
+        "d": "Incorrect. 1000 V DC would exceed the overvoltage trip threshold of a 415 V class drive."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Why should Protective Earth (PE) continuity between the VFD chassis and motor frame be verified with a multimeter before power-up?",
+      "answers": {
+        "a": "To increase motor synchronous speed",
+        "b": "To ensure a low-impedance fault path for electrical safety and EMI shielding",
+        "c": "To calibrate the analog speed potentiometer",
+        "d": "To boost the DC bus voltage"
+      },
+      "explanations": {
+        "a": "Incorrect. Earthing does not change synchronous speed.",
+        "b": "Correct! Solid PE bonding (< 1 \u03a9) protects personnel from touch voltage during insulation faults and drains high-frequency PWM noise.",
+        "c": "Incorrect. Potentiometer calibration uses +10V/AI1/GND.",
+        "d": "Incorrect. Earthing does not boost DC bus voltage."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which semiconductor power switches are most commonly used in the inverter stage of a modern low-voltage industrial VFD?",
+      "answers": {
+        "a": "IGBTs (Insulated Gate Bipolar Transistors)",
+        "b": "Vacuum tubes",
+        "c": "Zener diodes",
+        "d": "Mechanical reed relays"
+      },
+      "explanations": {
+        "a": "Correct! Six IGBTs switch rapidly using PWM to synthesize variable-frequency 3-phase AC output.",
+        "b": "Incorrect. Vacuum tubes are not used in industrial motor drives.",
+        "c": "Incorrect. Zener diodes are used for low-power voltage regulation, not high-power PWM inversion.",
+        "d": "Incorrect. Mechanical relays cannot switch at kilohertz PWM carrier frequencies."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Why should low-voltage control cables (DI1, AI1) be routed separately from 415 V power cables inside a VFD panel?",
+      "answers": {
+        "a": "To reduce electromagnetic interference (EMI) and erratic speed commands",
+        "b": "Because control wires carry higher current than motor cables",
+        "c": "To increase the motor's rated horsepower",
+        "d": "Because PWM drives only run if control wires are longer than 20 meters"
+      },
+      "explanations": {
+        "a": "Correct! High-frequency PWM switching on power cables induces noise into nearby analog/digital control signals.",
+        "b": "Incorrect. Control wires carry only milliamps at low voltage (0\u201310 V / 24 V DC).",
+        "c": "Incorrect. Cable routing does not change motor horsepower.",
+        "d": "Incorrect. Excessively long control cables actually increase noise pickup."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What happens if 3-phase AC mains power (L1, L2, L3) is accidentally wired to the VFD output terminals (U/T1, V/T2, W/T3)?",
+      "answers": {
+        "a": "The motor runs in reverse smoothly",
+        "b": "The VFD automatically swaps input and output internally",
+        "c": "Severe damage or destruction of the IGBT inverter bridge occurs immediately on energization",
+        "d": "The VFD display simply shows a low-battery icon"
+      },
+      "explanations": {
+        "a": "Incorrect. Reversing rotation is done by swapping two motor output leads, never connecting mains to outputs.",
+        "b": "Incorrect. VFDs cannot reverse rectifier and inverter power stages.",
+        "c": "Correct! Applying AC mains directly across the IGBT output bridge causes catastrophic short-circuit failure.",
+        "d": "Incorrect. It causes an immediate hardware fault/damage, not a battery warning."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the standard voltage range of an analog speed potentiometer connected to terminal AI1 on most industrial VFDs?",
+      "answers": {
+        "a": "0 to 10 V DC",
+        "b": "0 to 415 V AC",
+        "c": "110 to 230 V AC",
+        "d": "500 to 600 V DC"
+      },
+      "explanations": {
+        "a": "Correct! A 10 k\u03a9 potentiometer supplied by the VFD's +10 V reference provides 0\u201310 V DC to AI1 for 0\u201350 Hz speed control.",
+        "b": "Incorrect. Applying 415 V AC to AI1 will destroy the control board.",
+        "c": "Incorrect. Analog inputs are low-voltage DC signals, not AC mains.",
+        "d": "Incorrect. 500\u2013600 V DC is the power DC bus voltage, not an analog reference."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "A VFD repeatedly trips with fault code OC1 (Overcurrent during Acceleration) immediately when starting a loaded conveyor. Which parameter adjustment is the first logical corrective step?",
+      "answers": {
+        "a": "Decrease Acceleration Time (P2.01) to 0.2 s",
+        "b": "Increase Acceleration Time (P2.01) to allow smoother current ramp-up",
+        "c": "Disconnect the PE earth wire",
+        "d": "Swap R/L1 and U/T1 wires"
+      },
+      "explanations": {
+        "a": "Incorrect. Decreasing acceleration time demands even higher starting torque and current, worsening OC1.",
+        "b": "Correct! Increasing P2.01 reduces the rate of frequency rise (df/dt), keeping starting current within rated limits.",
+        "c": "Incorrect. Disconnecting PE is unsafe and does not solve overcurrent.",
+        "d": "Incorrect. Swapping input and output terminals will catastrophically damage the inverter."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "During rapid stopping of a high-inertia fan, the VFD displays fault OU2 (Overvoltage during Deceleration). What causes this fault?",
+      "answers": {
+        "a": "Regenerative braking energy feeds back from the motor into the DC bus capacitors, raising DC bus voltage above the trip limit",
+        "b": "The 10 k\u03a9 speed potentiometer is turned to zero",
+        "c": "One incoming AC phase is missing",
+        "d": "The motor rated voltage P1.01 is set too low"
+      },
+      "explanations": {
+        "a": "Correct! When deceleration time (P2.02) is too short, the motor acts as a generator and pumps kinetic energy back into the DC bus.",
+        "b": "Incorrect. Setting the speed reference to zero simply commands a normal stop.",
+        "c": "Incorrect. Missing input phase triggers a Phase Loss (PF) fault, not OU2.",
+        "d": "Incorrect. Low P1.01 affects V/f flux rather than regenerative bus overvoltage."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "If a 415 V, 50 Hz motor is operated at 25 Hz under constant V/f control, what is the approximate VFD output line voltage?",
+      "answers": {
+        "a": "415 V",
+        "b": "207.5 V",
+        "c": "100 V",
+        "d": "585 V"
+      },
+      "explanations": {
+        "a": "Incorrect. Applying 415 V at 25 Hz would double the V/f ratio and saturate the motor core.",
+        "b": "Correct! Constant V/f = 415 / 50 = 8.3 V/Hz; at 25 Hz, V = 8.3 \u00d7 25 = 207.5 V.",
+        "c": "Incorrect. 100 V would under-flux the motor and severely reduce torque.",
+        "d": "Incorrect. 585 V is the nominal DC bus voltage, not the AC output voltage."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "The VFD displays fault code PF (Input Phase Loss). What is the safest and most accurate troubleshooting sequence?",
+      "answers": {
+        "a": "Press RUN repeatedly until the motor starts",
+        "b": "Increase P2.01 acceleration time",
+        "c": "Verify incoming L1-L2-L3 voltages, turn MCCB OFF, tighten/reconnect the open input phase wire, re-energize, and press RESET",
+        "d": "Remove the motor wires U/V/W while power is ON"
+      },
+      "explanations": {
+        "a": "Incorrect. Running under phase loss stresses the DC bus capacitors and rectifier.",
+        "b": "Incorrect. Acceleration time does not fix a missing AC supply phase.",
+        "c": "Correct! Always isolate power (MCCB OFF) before tightening or reconnecting an open input power conductor.",
+        "d": "Incorrect. Never disconnect motor leads under live power."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "When P0.01 (Run Command Source) is set to 1 (External Terminal) and the Emergency Stop NC contact opens, which fault or condition occurs?",
+      "answers": {
+        "a": "EF0 (External Fault) trips and disables drive output",
+        "b": "Motor speed doubles automatically",
+        "c": "DC bus voltage drops to 24 V immediately",
+        "d": "Motor direction reverses"
+      },
+      "explanations": {
+        "a": "Correct! Opening the E-Stop / external fault interlock immediately triggers EF0 and coasts/stops the drive safely.",
+        "b": "Incorrect. Safety interlocks always halt motion, never accelerate.",
+        "c": "Incorrect. DC bus capacitors remain charged until power is isolated and discharged.",
+        "d": "Incorrect. E-Stop does not command reverse rotation."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Why must motor rated current (P1.03) be entered accurately from the motor nameplate during VFD parameterization?",
+      "answers": {
+        "a": "It sets the screen brightness of the 7-segment display",
+        "b": "It calibrates the VFD's electronic thermal overload protection to prevent motor winding burnout",
+        "c": "It changes the incoming mains frequency from 50 Hz to 60 Hz",
+        "d": "It bypasses the MCCB circuit breaker"
+      },
+      "explanations": {
+        "a": "Incorrect. P1.03 has no relation to display brightness.",
+        "b": "Correct! The drive uses P1.03 to model stator thermal heating (I\u00b2t) and trip before insulation damage occurs.",
+        "c": "Incorrect. Mains frequency is fixed by the utility supply.",
+        "d": "Incorrect. MCCB provides short-circuit protection independently of VFD parameters."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "During pre-power Digital Multimeter testing, what resistance reading between VFD input (R/L1) and output (U/T1) confirms safe isolation?",
+      "answers": {
+        "a": "0.0 \u03a9 (Dead short)",
+        "b": "OL / Open Loop (> 10 M\u03a9)",
+        "c": "4.8 \u03a9",
+        "d": "100 \u03a9"
+      },
+      "explanations": {
+        "a": "Incorrect. 0 \u03a9 indicates a dangerous direct short circuit.",
+        "b": "Correct! High resistance / OL confirms no accidental jumper or internal short between AC input and inverter output.",
+        "c": "Incorrect. 4.8 \u03a9 is typical of motor stator winding resistance, not input-to-output isolation.",
+        "d": "Incorrect. 100 \u03a9 indicates severe insulation breakdown or faulty wiring."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "After isolating the Main MCCB on a 415 V VFD, why must a technician wait and verify DC bus voltage before servicing?",
+      "answers": {
+        "a": "Electrolytic DC bus capacitors can hold lethal high voltage (~585 V DC) for several minutes after power-off",
+        "b": "The keypad buttons lock mechanically for 10 minutes",
+        "c": "The motor windings generate 415 V AC indefinitely at standstill",
+        "d": "The PE ground wire becomes live when MCCB is OFF"
+      },
+      "explanations": {
+        "a": "Correct! Stored energy in the DC bus capacitor bank poses a severe shock hazard until bled down to 0 V.",
+        "b": "Incorrect. Keypad buttons do not lock mechanically.",
+        "c": "Incorrect. A stationary induction motor generates zero voltage.",
+        "d": "Incorrect. PE earth remains at ground potential."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "If a 3-phase motor spins in the opposite direction to what is required during initial commissioning, how can a technician reverse it safely?",
+      "answers": {
+        "a": "Swap two incoming power lines (L1 and L2) while power is ON",
+        "b": "Isolate power (MCCB OFF), verify 0 V, and swap any two motor output leads (e.g., V/T2 and W/T3) \u2014 or change direction parameter",
+        "c": "Disconnect the PE earth wire",
+        "d": "Reduce P1.01 rated voltage to 200 V"
+      },
+      "explanations": {
+        "a": "Incorrect. Swapping AC input phases on a VFD does NOT change motor direction (the rectifier converts AC to DC first), and working live is unsafe.",
+        "b": "Correct! Swapping any two motor output phases (after LOTO) or toggling the drive direction command reverses phase sequence.",
+        "c": "Incorrect. Disconnecting PE is hazardous and does not reverse rotation.",
+        "d": "Incorrect. Lowering voltage reduces torque without reversing direction."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which VFD parameter controls whether the drive starts from the front keypad RUN button or an external panel selector switch wired to DI1?",
+      "answers": {
+        "a": "P0.01 (Run Command Source)",
+        "b": "P1.04 (Motor Rated Speed)",
+        "c": "P2.02 (Deceleration Time)",
+        "d": "P1.02 (Motor Rated Frequency)"
+      },
+      "explanations": {
+        "a": "Correct! P0.01 selects between Keypad (0) and External Control Terminal DI1 (1).",
+        "b": "Incorrect. P1.04 defines motor nameplate RPM.",
+        "c": "Incorrect. P2.02 defines stopping ramp duration.",
+        "d": "Incorrect. P1.02 sets motor base frequency."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    }
+  ]
+}

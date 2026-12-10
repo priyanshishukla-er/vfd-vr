@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Labs — Troubleshooting Industrial VFD Panel Wiring and Parameterization</title>
+  <link rel="stylesheet" href="./css/vlabs-theme.css">
+</head>
+<body>
+  <!-- Top Virtual Labs Header -->
+  <header class="vl-header">
+    <div class="vl-header-left">
+      <button class="vl-hamburger" id="btnSidebarToggle" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="vl-logo" aria-label="Virtual Labs">
+        <img src="https://th.bing.com/th/id/R.010ec4d8fea845667ac17ff7f9303d3b?rik=PzeeLa4Fq%2f0szQ&riu=http%3a%2f%2fvlabs.iitkgp.ac.in%2fsevl%2fimages%2fvlabs.png&ehk=%2bxFcatF5rszUkxiL%2bNAktkz2qwD0l7687AcPiKEcnxE%3d&risl=&pid=ImgRaw&r=0" alt="Virtual Labs Logo" width="166" height="44">
+        
+        </svg>
+       
+      </div>
+    </div>
+
+    <div class="vl-header-right">
+      <div class="vl-stars" id="starRating" title="Rate this Virtual Lab">
+        <button data-star="1" aria-label="1 star">★</button>
+        <button data-star="2" aria-label="2 stars">★</button>
+        <button data-star="3" aria-label="3 stars">★</button>
+        <button data-star="4" aria-label="4 stars">★</button>
+        <button data-star="5" aria-label="5 stars">★</button>
+      </div>
+      <button class="vl-pill-btn" id="btnRateMe">Rate Me</button>
+      <button class="vl-pill-btn" id="btnReportBug">Report a Bug</button>
+    </div>
+  </header>
+
+  <!-- Signature Orange Bar -->
+  <div class="vl-orange-bar"></div>
+
+  <!-- Breadcrumb Bar -->
+  <nav class="vl-breadcrumb" aria-label="Breadcrumb">
+    <a href="#aim" data-nav="aim">Electrical Engineering</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="#aim" data-nav="aim">Industrial Automation &amp; Drives</a>
+    <span class="crumb-sep">&rsaquo;</span>
+    <a href="#aim" data-nav="aim">Experiments</a>
+  </nav>
+
+  <!-- Main Virtual Labs Layout -->
+  <div class="vl-layout" id="vlLayout">
+    <!-- Left Sidebar (Contributors removed) -->
+    <aside class="vl-sidebar" id="vlSidebar">
+      <ul class="vl-nav-list">
+        <li><button class="vl-nav-item active" data-section="aim">Aim</button></li>
+        <li><button class="vl-nav-item" data-section="theory">Theory</button></li>
+        <li><button class="vl-nav-item" data-section="pretest">Pretest</button></li>
+        <li><button class="vl-nav-item" data-section="procedure">Procedure</button></li>
+        <li><button class="vl-nav-item" data-section="simulation">Simulation</button></li>
+        <li><button class="vl-nav-item" data-section="posttest">Posttest</button></li>
+        <li><button class="vl-nav-item" data-section="references">References</button></li>
+        <li><button class="vl-nav-item" data-section="feedback">Feedback</button></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="vl-content">
+      <h1 class="vl-exp-title">Troubleshooting Industrial VFD (Variable Frequency Drive) Panel Wiring and Parameterization</h1>
+      <div id="sectionContent" class="vl-section-body"></div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="vl-modal-backdrop" id="vlModal" hidden>
+    <div class="vl-modal">
+      <div class="vl-modal-head">
+        <h3 id="modalTitle">Feedback</h3>
+        <button class="vl-modal-close" id="btnCloseModal">&times;</button>
+      </div>
+      <div class="vl-modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="./js/vlabs-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VFD Panel Wiring, Parameterization &amp; Troubleshooting — Virtual Lab Simulation</title>
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+  <div class="sim-shell">
+    <!-- Top Bar -->
+    <header class="sim-topbar">
+      <div class="sim-title-group">
+        <span class="sim-badge">VIRTUAL LAB SIMULATION</span>
+        <h1>Industrial VFD Panel Wiring, Parameterization &amp; Troubleshooting</h1>
+      </div>
+      <div class="sim-top-actions">
+        <label class="hint-toggle" title="Highlight the next recommended terminal or action">
+          <input type="checkbox" id="toggleHints" checked>
+          <span>Guided Hints</span>
+        </label>
+        <button id="btnResetLab" class="btn btn-outline-sm" title="Restart entire experiment from Step 1">↺ Restart Lab</button>
+      </div>
+    </header>
+
+    <!-- 7-Step Procedure Stepper -->
+    <nav class="stepper" id="stepper" aria-label="Procedure Steps">
+      <button class="step-pill active" data-step="1"><span class="step-num">1</span><span class="step-label">LOTO Check</span></button>
+      <button class="step-pill locked" data-step="2"><span class="step-num">2</span><span class="step-label">Panel Wiring</span></button>
+      <button class="step-pill locked" data-step="3"><span class="step-num">3</span><span class="step-label">DMM Test</span></button>
+      <button class="step-pill locked" data-step="4"><span class="step-num">4</span><span class="step-label">Power Up</span></button>
+      <button class="step-pill locked" data-step="5"><span class="step-num">5</span><span class="step-label">Parameters</span></button>
+      <button class="step-pill locked" data-step="6"><span class="step-num">6</span><span class="step-label">Run &amp; V/f</span></button>
+      <button class="step-pill locked" data-step="7"><span class="step-num">7</span><span class="step-label">Troubleshoot</span></button>
+    </nav>
+
+    <!-- Active Step Instruction Banner -->
+    <section class="instruction-banner" id="instructionBanner" role="status">
+      <div class="inst-left">
+        <span class="inst-step-tag" id="instStepTag">STEP 1 OF 7</span>
+        <span class="inst-text" id="instText">Verify Lockout/Tagout (LOTO): confirm Main MCCB is OFF and VFD DC Bus is 0 V before touching any wiring.</span>
+      </div>
+      <div class="inst-status" id="instStatus">Waiting for safety check...</div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="sim-workspace">
+      <!-- LEFT: Realistic Industrial Control Panel Workbench -->
+      <section class="panel-bench" id="panelBench">
+        <div class="bench-header">
+          <span>INDUSTRIAL CONTROL PANEL — 415 V AC / 3-PHASE / 50 Hz</span>
+          <div class="bench-indicators">
+            <span class="pill-ind safe" id="indPower">SUPPLY: OFF (0 V)</span>
+            <span class="pill-ind" id="indDcBus">DC BUS: 0 V</span>
+            <span class="pill-ind" id="indMotor">MOTOR: STOPPED</span>
+          </div>
+        </div>
+
+        <!-- Panel Backplate with SVG Wire Overlay -->
+        <div class="panel-stage" id="panelStage">
+          <svg id="wireSvg" class="wire-svg" aria-hidden="true"></svg>
+
+          <!-- Top Row: MCCB + VFD + Motor -->
+          <div class="panel-grid">
+            <!-- 1. 3-PHASE MCCB ISOLATOR -->
+            <div class="module-card mccb-module" id="modMccb">
+              <div class="mod-title">
+                <span>3-PHASE MCCB</span>
+                <span class="mod-sub">415V / 16A</span>
+              </div>
+
+              <div class="mccb-body">
+                <div class="loto-tag" id="lotoTag" title="Lockout / Tagout Safety Tag">🔒 LOTO APPLIED</div>
+                <button class="breaker-switch off" id="btnMccbToggle" title="Toggle Main 3-Phase MCCB">
+                  <span class="breaker-handle"></span>
+                  <span class="breaker-label" id="mccbLabel">OFF</span>
+                </button>
+                <div class="phase-leds">
+                  <span class="phase-led" id="ledL1">R</span>
+                  <span class="phase-led" id="ledL2">S</span>
+                  <span class="phase-led" id="ledL3">T</span>
+                </div>
+              </div>
+
+              <div class="terminal-strip">
+                <div class="term-group-label">OUTGOING SUPPLY</div>
+                <div class="term-row">
+                  <button class="term" data-term="mccb_L1" data-color="#dc2626" title="MCCB Output Phase L1 (Red)">
+                    <span class="term-screw red"></span><span>L1</span>
+                  </button>
+                  <button class="term" data-term="mccb_L2" data-color="#ca8a04" title="MCCB Output Phase L2 (Yellow)">
+                    <span class="term-screw yellow"></span><span>L2</span>
+                  </button>
+                  <button class="term" data-term="mccb_L3" data-color="#2563eb" title="MCCB Output Phase L3 (Blue)">
+                    <span class="term-screw blue"></span><span>L3</span>
+                  </button>
+                  <button class="term" data-term="mccb_PE" data-color="#16a34a" title="Panel Earth Busbar PE (Green)">
+                    <span class="term-screw green"></span><span>PE</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. INDUSTRIAL VFD UNIT -->
+            <div class="module-card vfd-module" id="modVfd">
+              <div class="mod-title vfd-header">
+                <span>VFD-PRO 400</span>
+                <span class="mod-sub">3.7 kW · 415 V · 3~</span>
+              </div>
+
+              <!-- VFD Display & Status LEDs -->
+              <div class="vfd-screen-wrap">
+                <div class="vfd-leds">
+                  <span class="v-led" id="vLedPwr"><i></i>PWR</span>
+                  <span class="v-led" id="vLedRun"><i></i>RUN</span>
+                  <span class="v-led" id="vLedFwd"><i></i>FWD</span>
+                  <span class="v-led" id="vLedRem"><i></i>REM</span>
+                  <span class="v-led fault" id="vLedFault"><i></i>FLT</span>
+                </div>
+                <div class="vfd-display" id="vfdDisplay">
+                  <div class="vfd-digits" id="vfdDigits">OFF</div>
+                  <div class="vfd-unit" id="vfdUnit">NO POWER</div>
+                </div>
+                <div class="vfd-dc-bar">
+                  <span class="dc-dot" id="dcBusDot"></span>
+                  <span id="dcBusText">DC Bus: 0 V (Safe)</span>
+                </div>
+              </div>
+
+              <!-- VFD Tactile Keypad -->
+              <div class="vfd-keypad">
+                <button class="kp-btn kp-run" id="kpRun" title="Start Drive (Keypad Mode)">RUN</button>
+                <button class="kp-btn kp-stop" id="kpStop" title="Stop Drive / Reset Active Fault">STOP<br><small>RST</small></button>
+                <button class="kp-btn kp-prg" id="kpPrg" title="Enter/Cycle Parameter Mode">PRG</button>
+                <button class="kp-btn kp-nav" id="kpUp" title="Increase Value / Next Parameter">▲</button>
+                <button class="kp-btn kp-nav" id="kpDown" title="Decrease Value / Previous Parameter">▼</button>
+                <button class="kp-btn kp-set" id="kpSet" title="Confirm / Save Value">SET</button>
+              </div>
+
+              <!-- VFD Power Terminals -->
+              <div class="terminal-strip">
+                <div class="term-group-label">POWER TERMINALS (INPUT R/S/T · PE · OUTPUT U/V/W)</div>
+                <div class="term-row compact">
+                  <button class="term" data-term="vfd_R" data-color="#dc2626" title="VFD AC Input R/L1">
+                    <span class="term-screw red"></span><span>R/L1</span>
+                  </button>
+                  <button class="term" data-term="vfd_S" data-color="#ca8a04" title="VFD AC Input S/L2">
+                    <span class="term-screw yellow"></span><span>S/L2</span>
+                  </button>
+                  <button class="term" data-term="vfd_T" data-color="#2563eb" title="VFD AC Input T/L3">
+                    <span class="term-screw blue"></span><span>T/L3</span>
+                  </button>
+                  <button class="term" data-term="vfd_PE" data-color="#16a34a" title="VFD Chassis Protective Earth PE">
+                    <span class="term-screw green"></span><span>PE</span>
+                  </button>
+                  <button class="term" data-term="vfd_U" data-color="#92400e" title="VFD Motor Output U/T1">
+                    <span class="term-screw brown"></span><span>U/T1</span>
+                  </button>
+                  <button class="term" data-term="vfd_V" data-color="#1e293b" title="VFD Motor Output V/T2">
+                    <span class="term-screw black"></span><span>V/T2</span>
+                  </button>
+                  <button class="term" data-term="vfd_W" data-color="#64748b" title="VFD Motor Output W/T3">
+                    <span class="term-screw grey"></span><span>W/T3</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- VFD Control Terminals -->
+              <div class="terminal-strip ctrl-strip">
+                <div class="term-group-label">CONTROL TERMINALS (24V LOGIC &amp; 0–10V ANALOG)</div>
+                <div class="term-row compact">
+                  <button class="term" data-term="vfd_COM" data-color="#0f766e" title="Digital Input Common COM">
+                    <span class="term-screw teal"></span><span>COM</span>
+                  </button>
+                  <button class="term" data-term="vfd_DI1" data-color="#ea580c" title="Digital Input DI1 (FWD Run)">
+                    <span class="term-screw orange"></span><span>DI1</span>
+                  </button>
+                  <button class="term" data-term="vfd_AI1" data-color="#7c3aed" title="Analog Speed Reference AI1 (0–10V)">
+                    <span class="term-screw purple"></span><span>AI1</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. 3-PHASE INDUCTION MOTOR -->
+            <div class="module-card motor-module" id="modMotor">
+              <div class="mod-title motor-header">
+                <span>3-PH INDUCTION MOTOR</span>
+                <span class="mod-sub">4-Pole · 1440 RPM</span>
+              </div>
+
+              <div class="motor-visual">
+                <div class="motor-housing">
+                  <div class="motor-fan" id="motorFan">
+                    <span class="blade b1"></span>
+                    <span class="blade b2"></span>
+                    <span class="blade b3"></span>
+                    <span class="motor-hub"></span>
+                  </div>
+                </div>
+                <div class="motor-readouts">
+                  <div><small>SPEED</small><strong id="motorRpm">0 RPM</strong></div>
+                  <div><small>OUTPUT</small><strong id="motorVolts">0 V</strong></div>
+                  <div><small>CURRENT</small><strong id="motorAmps">0.0 A</strong></div>
+                </div>
+              </div>
+
+              <div class="motor-nameplate">
+                Nameplate: 415 V · 50 Hz · 7.5 A · 1440 RPM · 3.7 kW
+              </div>
+
+              <div class="terminal-strip">
+                <div class="term-group-label">MOTOR TERMINAL BOX</div>
+                <div class="term-row">
+                  <button class="term" data-term="mot_U1" data-color="#92400e" title="Motor Stator Terminal U1">
+                    <span class="term-screw brown"></span><span>U1</span>
+                  </button>
+                  <button class="term" data-term="mot_V1" data-color="#1e293b" title="Motor Stator Terminal V1">
+                    <span class="term-screw black"></span><span>V1</span>
+                  </button>
+                  <button class="term" data-term="mot_W1" data-color="#64748b" title="Motor Stator Terminal W1">
+                    <span class="term-screw grey"></span><span>W1</span>
+                  </button>
+                  <button class="term" data-term="mot_PE" data-color="#16a34a" title="Motor Frame Earth PE">
+                    <span class="term-screw green"></span><span>PE</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: External Operator Control Station -->
+          <div class="operator-station" id="modControl">
+            <div class="op-title">EXTERNAL OPERATOR CONTROL STATION (LOCAL PANEL DOOR)</div>
+            <div class="op-controls">
+              <div class="op-block">
+                <span class="op-lbl">FWD RUN SWITCH</span>
+                <button class="ext-switch off" id="extFwdSwitch">OFF</button>
+                <div class="op-terms">
+                  <button class="term" data-term="ctrl_COM" data-color="#0f766e" title="External Switch Return COM">
+                    <span class="term-screw teal"></span><span>COM</span>
+                  </button>
+                  <button class="term" data-term="ctrl_DI1" data-color="#ea580c" title="External Start/FWD Output to DI1">
+                    <span class="term-screw orange"></span><span>FWD</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="op-block pot-block">
+                <span class="op-lbl">10 kΩ SPEED POTENTIOMETER (<strong id="potFreqLabel">0.0 Hz</strong> · <span id="potVoltLabel">0.0 V</span>)</span>
+                <input type="range" id="speedPot" min="0" max="50" step="1" value="0" aria-label="Speed Potentiometer">
+                <div class="op-terms">
+                  <button class="term" data-term="ctrl_AI1" data-color="#7c3aed" title="Potentiometer Wiper Output (0–10V) to AI1">
+                    <span class="term-screw purple"></span><span>POT OUT (0–10V)</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="op-block estop-block">
+                <span class="op-lbl">EMERGENCY STOP (NC)</span>
+                <button class="estop-btn released" id="btnEstop" title="Press to trigger Emergency Stop (EF0); click again to twist & release">
+                  <span>E-STOP</span>
+                  <small id="estopState">NORMAL</small>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Step-Driven Interactive Instrument & Control Dock -->
+      <aside class="control-dock">
+        <!-- STEP 1 PANEL: LOTO -->
+        <div class="dock-pane active" id="pane-1">
+          <h2>Step 1: Safety Lockout (LOTO)</h2>
+          <p class="dock-desc">In a physical industrial electrical lab, never touch panel wiring before confirming zero electrical energy.</p>
+          <div class="checklist-card">
+            <label class="chk-row"><input type="checkbox" id="chkLoto1"> Confirm 3-Phase Main MCCB is switched <strong>OFF</strong></label>
+            <label class="chk-row"><input type="checkbox" id="chkLoto2"> Verify VFD DC Bus discharge indicator is dark (<strong>0 V DC</strong>)</label>
+            <label class="chk-row"><input type="checkbox" id="chkLoto3"> Confirm LOTO safety padlock tag is applied to MCCB</label>
+          </div>
+          <button class="btn btn-primary btn-block" id="btnConfirmLoto">✓ Verify LOTO &amp; Unlock Wiring Bench</button>
+        </div>
+
+        <!-- STEP 2 PANEL: WIRING -->
+        <div class="dock-pane" id="pane-2">
+          <h2>Step 2: Panel Circuit Wiring</h2>
+          <p class="dock-desc">Click any source terminal, then click its matching destination terminal to connect an insulated conductor. Click an existing wire to remove it.</p>
+          <div class="wire-toolbar">
+            <button class="btn btn-secondary btn-sm" id="btnAutoWire">⚡ Auto-Wire (Demo)</button>
+            <button class="btn btn-outline-sm" id="btnUndoWire">↩ Undo</button>
+            <button class="btn btn-outline-sm" id="btnClearWires">✕ Clear</button>
+          </div>
+          <div class="wire-checklist" id="wireChecklist"></div>
+          <button class="btn btn-primary btn-block" id="btnVerifyWiring">✓ Verify Panel Wiring</button>
+        </div>
+
+        <!-- STEP 3 PANEL: DMM PRE-POWER TEST -->
+        <div class="dock-pane" id="pane-3">
+          <h2>Step 3: Multimeter Pre-Power Check</h2>
+          <p class="dock-desc">Before closing the 415 V MCCB, verify earth continuity, input-to-output isolation, and motor winding resistance.</p>
+
+          <div class="dmm-device">
+            <div class="dmm-brand">DIGITAL MULTIMETER · TRUE RMS</div>
+            <div class="dmm-lcd">
+              <div class="dmm-mode" id="dmmModeLabel">MODE: OFF</div>
+              <div class="dmm-val" id="dmmReading">----</div>
+            </div>
+            <div class="dmm-dial">
+              <button class="dial-btn active" data-dmm="OFF">OFF</button>
+              <button class="dial-btn" data-dmm="OHM">Ω / Continuity</button>
+              <button class="dial-btn" data-dmm="ACV">V~ AC Volts</button>
+            </div>
+          </div>
+
+          <div class="probe-tests">
+            <button class="probe-btn" id="probePE">
+              <span>1. Probe Earth Continuity (VFD PE ↔ Motor PE)</span>
+              <span class="probe-badge" id="badgePE">PENDING</span>
+            </button>
+            <button class="probe-btn" id="probeIso">
+              <span>2. Probe Input–Output Isolation (R/L1 ↔ U/T1)</span>
+              <span class="probe-badge" id="badgeIso">PENDING</span>
+            </button>
+            <button class="probe-btn" id="probeWind">
+              <span>3. Probe Motor Winding Balance (U1–V1–W1)</span>
+              <span class="probe-badge" id="badgeWind">PENDING</span>
+            </button>
+          </div>
+          <button class="btn btn-primary btn-block" id="btnCompleteDmm" disabled>→ Proceed to Step 4: Power Up</button>
+        </div>
+
+        <!-- STEP 4 PANEL: POWER UP -->
+        <div class="dock-pane" id="pane-4">
+          <h2>Step 4: Energize &amp; Verify 415 V</h2>
+          <p class="dock-desc">Remove the LOTO tag, switch the 3-Phase MCCB to <strong>ON</strong>, and measure incoming line-to-line AC voltage.</p>
+          <div class="power-steps">
+            <div class="p-card" id="pCardMccb">
+              <strong>1. Close 3-Phase Main MCCB</strong>
+              <p>Click the MCCB breaker handle on the left panel (or use the button below).</p>
+              <button class="btn btn-danger btn-sm" id="btnQuickMccb">⚡ Switch MCCB ON</button>
+            </div>
+            <div class="p-card" id="pCardVac">
+              <strong>2. Measure Incoming 3-Phase AC Voltage</strong>
+              <p>Verify balanced 415 V AC across L1–L2, L2–L3, and L3–L1.</p>
+              <button class="btn btn-secondary btn-sm" id="btnMeasureVac" disabled>📟 Measure L1–L2–L3 (V~)</button>
+              <div class="vac-result" id="vacResult"></div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" id="btnCompletePower" disabled>→ Proceed to Step 5: Parameterization</button>
+        </div>
+
+        <!-- STEP 5 PANEL: PARAMETERIZATION -->
+        <div class="dock-pane" id="pane-5">
+          <h2>Step 5: VFD Parameterization</h2>
+          <p class="dock-desc">Enter the motor nameplate and ramp parameters below (or edit using the VFD keypad <code>PRG</code> / <code>▲</code> / <code>▼</code> / <code>SET</code>).</p>
+          <div class="param-table" id="paramTable"></div>
+          <div class="param-actions">
+            <button class="btn btn-secondary btn-sm" id="btnLoadDefaults">📋 Load Nameplate Values</button>
+            <button class="btn btn-primary btn-sm" id="btnSaveParams">✓ Save &amp; Verify Parameters</button>
+          </div>
+        </div>
+
+        <!-- STEP 6 PANEL: RUN TEST & V/f TELEMETRY -->
+        <div class="dock-pane" id="pane-6">
+          <h2>Step 6: No-Load Run &amp; V/f Graph</h2>
+          <p class="dock-desc">Start the motor using the External FWD Switch (or VFD RUN key), vary the Speed Potentiometer (10–50 Hz), and record readings.</p>
+
+          <div class="run-quick-bar">
+            <button class="btn btn-success btn-sm" id="btnQuickRun">▶ Start Motor</button>
+            <button class="btn btn-danger btn-sm" id="btnQuickStop">■ Stop Motor</button>
+            <button class="btn btn-secondary btn-sm" id="btnRecordRow">+ Record Reading</button>
+          </div>
+
+          <div class="chart-box">
+            <div class="chart-title">Live Constant V/f &amp; Motor Telemetry</div>
+            <canvas id="vfCanvas" width="340" height="150"></canvas>
+          </div>
+
+          <div class="obs-wrap">
+            <div class="obs-head">
+              <span>Observation Table</span>
+              <button class="btn btn-outline-sm" id="btnExportCsv">⬇ Export CSV</button>
+            </div>
+            <table class="obs-table">
+              <thead>
+                <tr><th>Freq (Hz)</th><th>Volt (V)</th><th>V/f</th><th>RPM</th><th>Curr (A)</th></tr>
+              </thead>
+              <tbody id="obsBody">
+                <tr class="empty-row"><td colspan="5">Run motor and click "+ Record Reading"</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="btnGoTroubleshoot">→ Proceed to Step 7: Fault Troubleshooting</button>
+        </div>
+
+        <!-- STEP 7 PANEL: TROUBLESHOOTING LAB -->
+        <div class="dock-pane" id="pane-7">
+          <h2>Step 7: Industrial Fault Troubleshooting</h2>
+          <p class="dock-desc">Inject a real-world industrial VFD fault, diagnose the cause, apply the physical or parameter fix, and press <strong>STOP/RST</strong> on the VFD.</p>
+
+          <div class="score-bar">
+            <span>Faults Resolved:</span>
+            <strong id="faultScore">0 / 4</strong>
+          </div>
+
+          <div class="fault-cards">
+            <button class="fault-card" data-fault="OC1" id="fc-OC1">
+              <div class="fc-head"><span class="fc-code">OC1</span><span class="fc-status" id="fs-OC1">UNSOLVED</span></div>
+              <div class="fc-name">Overcurrent During Acceleration</div>
+            </button>
+            <button class="fault-card" data-fault="OU2" id="fc-OU2">
+              <div class="fc-head"><span class="fc-code">OU2</span><span class="fc-status" id="fs-OU2">UNSOLVED</span></div>
+              <div class="fc-name">DC Bus Overvoltage on Deceleration</div>
+            </button>
+            <button class="fault-card" data-fault="EF0" id="fc-EF0">
+              <div class="fc-head"><span class="fc-code">EF0</span><span class="fc-status" id="fs-EF0">UNSOLVED</span></div>
+              <div class="fc-name">External Fault / E-Stop Interlock</div>
+            </button>
+            <button class="fault-card" data-fault="PF" id="fc-PF">
+              <div class="fc-head"><span class="fc-code">PF</span><span class="fc-status" id="fs-PF">UNSOLVED</span></div>
+              <div class="fc-name">Input Phase Loss (Open L2/S)</div>
+            </button>
+          </div>
+
+          <div class="diag-box" id="diagBox">
+            <div class="diag-title" id="diagTitle">Select a Fault Scenario Above</div>
+            <p class="diag-body" id="diagBody">Click any of the 4 industrial fault cards to simulate a real plant breakdown and practice safe troubleshooting.</p>
+            <div class="diag-controls" id="diagControls"></div>
+          </div>
+        </div>
+
+        <!-- Live Technician Event Log -->
+        <div class="event-log-box">
+          <div class="log-head">
+            <span>LAB ACTIVITY LOG</span>
+            <button class="log-clear" id="btnClearLog">Clear</button>
+          </div>
+          <div class="log-feed" id="logFeed"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
